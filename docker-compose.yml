@@ -1,0 +1,32 @@
+services:
+  splunk:
+    image: splunk/splunk:latest
+    environment:
+      SPLUNK_START_ARGS: --accept-license
+      SPLUNK_GENERAL_TERMS: --accept-sgt-current-at-splunk-com
+      SPLUNK_PASSWORD: ${SPLUNK_PASSWORD}
+    ports:
+      - "8000:8000"
+    volumes:
+      - authlogs:/var/log/target:ro
+    networks: [mgmt]
+
+  target:
+    build: ./target
+    hostname: ubuntu-target
+    volumes:
+      - authlogs:/var/log/shared
+    networks: [labnet]
+
+  attacker:
+    build: ./attacker
+    hostname: kali-attacker
+    networks: [labnet]
+
+networks:
+  labnet:
+    internal: true
+  mgmt: {}
+
+volumes:
+  authlogs:
