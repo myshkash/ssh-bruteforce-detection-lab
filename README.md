@@ -88,6 +88,7 @@ Alongside the failed attempts, searching for "accepted password" surfaces a sing
 
 ## Results
 
+<img width="1668" height="1320" alt="SSH Brute-Force Detection" src="https://github.com/user-attachments/assets/000804bf-a26a-46b8-867c-314c0c319bfa" />
 (CHECK  SSH Brute-Force Detection.png in files)
 
 The spike proves the sheer number of times the account was hit by someone who clearly didn't know the password on the first (or hundredth) try. The attacking IP was `172.20.0.2`.
